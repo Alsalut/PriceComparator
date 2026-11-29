@@ -7,17 +7,17 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-// Коробочка со всеми результатами расчётов для экрана
 data class ComparisonResult(
     val unitText1: String = "",
     val unitText2: String = "",
     val card1Color: Color = Color.White,
     val card2Color: Color = Color.White,
+    val card1Border: Color = Color(0xFFE5E7EB),
+    val card2Border: Color = Color(0xFFE5E7EB),
     val bannerText: String = "",
-    val bannerColor: Color = Color(0xFF2E7D32)
+    val bannerColor: Color = Color(0xFF16A34A)
 )
 
-// Функция-калькулятор: принимает 4 строки, возвращает готовый результат
 fun calculateComparison(
     qty1: String,
     price1: String,
@@ -35,31 +35,41 @@ fun calculateComparison(
     val unitText1 = if (unitPrice1 != null) String.format(Locale.US, "%.2f ₽ / ед.", unitPrice1) else ""
     val unitText2 = if (unitPrice2 != null) String.format(Locale.US, "%.2f ₽ / ед.", unitPrice2) else ""
 
-    val greenBg = Color(0xFFD7F5DC)
-    val blueBg = Color(0xFFD6EEFF)
+    // Мягкая, отполированная палитра
+    val greenBg = Color(0xFFDCFCE7)
+    val greenBorder = Color(0xFF4ADE80)
+    val blueBg = Color(0xFFE0F2FE)
+    val blueBorder = Color(0xFF38BDF8)
     val defaultBg = Color.White
+    val defaultBorder = Color(0xFFE5E7EB)
 
     var card1Bg = defaultBg
     var card2Bg = defaultBg
+    var card1Bdr = defaultBorder
+    var card2Bdr = defaultBorder
     var bannerText = ""
-    var bannerColor = Color(0xFF2E7D32)
+    var bannerColor = Color(0xFF16A34A)
 
     if (unitPrice1 != null && unitPrice2 != null) {
         if (abs(unitPrice1 - unitPrice2) < 0.0001) {
             card1Bg = blueBg
             card2Bg = blueBg
+            card1Bdr = blueBorder
+            card2Bdr = blueBorder
             bannerText = "Цена одинаковая"
-            bannerColor = Color(0xFF0277BD)
+            bannerColor = Color(0xFF0284C7)
         } else if (unitPrice1 < unitPrice2) {
             card1Bg = greenBg
+            card1Bdr = greenBorder
             val diff = ((unitPrice2 - unitPrice1) / unitPrice2 * 100).roundToInt()
             bannerText = if (diff > 0) "Выгода $diff%" else "Выгода <1%"
-            bannerColor = Color(0xFF2E7D32)
+            bannerColor = Color(0xFF16A34A)
         } else {
             card2Bg = greenBg
+            card2Bdr = greenBorder
             val diff = ((unitPrice1 - unitPrice2) / unitPrice1 * 100).roundToInt()
             bannerText = if (diff > 0) "Выгода $diff%" else "Выгода <1%"
-            bannerColor = Color(0xFF2E7D32)
+            bannerColor = Color(0xFF16A34A)
         }
     }
 
@@ -68,6 +78,8 @@ fun calculateComparison(
         unitText2 = unitText2,
         card1Color = card1Bg,
         card2Color = card2Bg,
+        card1Border = card1Bdr,
+        card2Border = card2Bdr,
         bannerText = bannerText,
         bannerColor = bannerColor
     )
