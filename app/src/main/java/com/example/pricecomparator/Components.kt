@@ -194,8 +194,6 @@ fun CustomKeyboard(
                             else -> BlueBackground to BlueText // нежно-голубой + голубой
                         }
 
-                        // Удали строку val textSize = ..., она больше не нужна
-
                         Button(
                             onClick = { onKeyClick(btnText) },
                             modifier = Modifier
