@@ -207,7 +207,8 @@ fun CustomKeyboard(
                         val btnWeight = if (isNextButton) 2f else 1f
 
                         val (bgColor, txtColor) = when (btnText) {
-                            "⌫", "C" -> colors.actionKeyBg to colors.actionKeyText
+                            "⌫" -> colors.backspaceKeyBg to colors.backspaceKeyText
+                            "C" -> colors.clearKeyBg to colors.clearKeyText
                             "→" -> colors.nextKeyBg to colors.nextKeyText
                             else -> colors.keyBg to colors.keyText
                         }

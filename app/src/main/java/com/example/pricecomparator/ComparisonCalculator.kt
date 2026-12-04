@@ -3,7 +3,6 @@ package com.example.pricecomparator
 import androidx.compose.ui.graphics.Color
 import com.example.pricecomparator.ui.theme.AppColors
 import java.util.Locale
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 data class ComparisonResult(
@@ -45,7 +44,12 @@ fun calculateComparison(
     var bannerColor = colors.winText
 
     if (unitPrice1 != null && unitPrice2 != null) {
-        if (abs(unitPrice1 - unitPrice2) < 0.0001) {
+        // Сравниваем значения, округлённые до 2 знаков после запятой (в копейках),
+        // чтобы совпадение на экране всегда совпадало с вердиктом
+        val cents1 = (unitPrice1 * 100.0).roundToInt()
+        val cents2 = (unitPrice2 * 100.0).roundToInt()
+
+        if (cents1 == cents2) {
             card1Bg = colors.tieBg
             card2Bg = colors.tieBg
             card1Bdr = colors.tieBorder

@@ -74,19 +74,6 @@ fun PriceComparatorScreen(
         }
     }
 
-    fun moveFocusToNextEmpty() {
-        val order = when (activeField) {
-            1 -> listOf(2, 3, 4)
-            2 -> listOf(3, 4, 1)
-            3 -> listOf(4, 1, 2)
-            else -> listOf(1, 2, 3)
-        }
-        val nextEmpty = order.firstOrNull { index -> getValueByIndex(index).isEmpty() }
-        if (nextEmpty != null) {
-            activeField = nextEmpty
-        }
-    }
-
     fun onKeyPress(key: String) {
         view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         val current = getValueByIndex(activeField)
@@ -121,13 +108,6 @@ fun PriceComparatorScreen(
                 if (current.length < 8) {
                     val updated = if (current == "0") key else current + key
                     setCurrentValue(updated)
-
-                    if (updated.contains(".")) {
-                        val parts = updated.split(".")
-                        if (parts.size == 2 && parts[1].length == 2) {
-                            moveFocusToNextEmpty()
-                        }
-                    }
                 }
             }
         }
