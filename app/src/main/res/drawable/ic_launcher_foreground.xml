@@ -5,25 +5,47 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Левая карточка (графитовая, чуть ниже) -->
-    <path
-        android:fillColor="#262626"
-        android:pathData="M28,38 h22 a4,4 0 0 1 4,4 v32 a4,4 0 0 1 -4,4 h-22 a4,4 0 0 1 -4,-4 v-32 a4,4 0 0 1 4,-4 z" />
-
-    <!-- Правая карточка (янтарная, выше — символ выгоды) -->
+    <!-- Основание и центральная стойка весов -->
     <path
         android:fillColor="#FFB74D"
-        android:pathData="M58,28 h22 a4,4 0 0 1 4,4 v42 a4,4 0 0 1 -4,4 h-22 a4,4 0 0 1 -4,-4 v-42 a4,4 0 0 1 4,-4 z" />
+        android:pathData="M40,74 h28 a2,2 0 0 1 2,2 v2 H38 v-2 a2,2 0 0 1 2,-2 z" />
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M52,32 h4 v44 h-4 z" />
 
-    <!-- Крупный знак процента "%" внутри правой карточки -->
+    <!-- Верхний шарнир -->
     <path
-        android:fillColor="#121212"
-        android:pathData="M75.5,43 L62.5,63 L60,61.3 L73,41.3 Z" />
-    <path
-        android:fillColor="#121212"
-        android:pathData="M63,45 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
-    <path
-        android:fillColor="#121212"
-        android:pathData="M73,59 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+        android:fillColor="#FFB74D"
+        android:pathData="M54,32 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
 
+    <!-- Наклонённое коромысло весов (правая чаша выгоднее — перевешивает вниз) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="36"
+        android:rotation="11">
+        <path
+            android:fillColor="#FFB74D"
+            android:pathData="M31,34.5 h46 a1.5,1.5 0 0 1 1.5,1.5 v1 a1.5,1.5 0 0 1 -1.5,1.5 H31 a1.5,1.5 0 0 1 -1.5,-1.5 v-1 a1.5,1.5 0 0 1 1.5,-1.5 z" />
+    </group>
+
+    <!-- Левая чаша (выше, приглушённый оттенок) -->
+    <path
+        android:pathData="M32,32 L25,47 M32,32 L39,47"
+        android:strokeWidth="2"
+        android:strokeColor="#D99B3E" />
+    <path
+        android:fillColor="#D99B3E"
+        android:pathData="M23,47 h18 a9,9 0 0 1 -18,0 z" />
+
+    <!-- Правая чаша (ниже, яркий янтарный цвет + точка-акцент выгоды над чашей) -->
+    <path
+        android:pathData="M76,40 L69,56 M76,40 L83,56"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFB74D" />
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M66,56 h20 a10,10 0 0 1 -20,0 z" />
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M76,50 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
 </vector>
