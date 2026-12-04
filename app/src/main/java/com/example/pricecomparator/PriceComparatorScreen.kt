@@ -14,10 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BrightnessMedium
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pricecomparator.ui.theme.LocalAppColors
-import com.example.pricecomparator.ui.theme.PriceComparatorTheme
 
 @Composable
 fun PriceComparatorScreen(
@@ -44,7 +39,6 @@ fun PriceComparatorScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    // rememberSaveable сохраняет введённые числа при повороте экрана
     var qty1 by rememberSaveable { mutableStateOf("") }
     var price1 by rememberSaveable { mutableStateOf("") }
     var qty2 by rememberSaveable { mutableStateOf("") }
@@ -98,14 +92,16 @@ fun PriceComparatorScreen(
             }
 
             "." -> {
-                if (!current.contains(".")) {
+                // Точку ставим, только если она не 5-й (последний) символ и её ещё нет
+                if (!current.contains(".") && current.length < 4) {
                     val updated = if (current.isEmpty()) "0." else "$current."
                     setCurrentValue(updated)
                 }
             }
 
             else -> {
-                if (current.length < 8) {
+                // Ограничиваем ввод 5 символами
+                if (current.length < 5) {
                     val updated = if (current == "0") key else current + key
                     setCurrentValue(updated)
                 }
@@ -113,56 +109,24 @@ fun PriceComparatorScreen(
         }
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(colors.background)
             .systemBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
-        // Шапка: "Сравни" слева, переключатель темы справа
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(if (isLandscape) 34.dp else 40.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Сравни",
-                fontSize = if (isLandscape) 19.sp else 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.primaryText
-            )
-
-            IconButton(
-                onClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    onToggleTheme()
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.BrightnessMedium,
-                    contentDescription = if (isDarkTheme) "Включить светлую тему" else "Включить тёмную тему",
-                    tint = colors.accentText
-                )
-            }
-        }
-
         if (isLandscape) {
-            // АЛЬБОМНАЯ ОРИЕНТАЦИЯ: слева ячейки, справа клавиатура
+            // АЛЬБОМНАЯ ОРИЕНТАЦИЯ
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
+                modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Column(
                     modifier = Modifier
                         .weight(1.1f)
                         .fillMaxHeight(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     ProductCard(
                         modifier = Modifier.weight(1f),
@@ -187,17 +151,15 @@ fun PriceComparatorScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(24.dp),
+                            .height(26.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (result.bannerText.isNotEmpty()) {
-                            Text(
-                                text = result.bannerText,
-                                fontSize = 17.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = result.bannerColor
-                            )
-                        }
+                        Text(
+                            text = result.bannerText,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = result.bannerColor
+                        )
                     }
 
                     ProductCard(
@@ -225,77 +187,84 @@ fun PriceComparatorScreen(
                     modifier = Modifier
                         .weight(0.9f)
                         .fillMaxHeight(),
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = {
+                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                        onToggleTheme()
+                    },
                     onKeyClick = { key -> onKeyPress(key) }
                 )
             }
         } else {
-            // ПОРТРЕТНАЯ ОРИЕНТАЦИЯ: всё друг под другом
-            ProductCard(
-                modifier = Modifier.weight(1f),
-                indexNumber = "1",
-                backgroundColor = card1Color,
-                borderColor = result.card1Border,
-                quantity = qty1,
-                price = price1,
-                isQtyActive = (activeField == 1),
-                isPriceActive = (activeField == 2),
-                onQtyClick = { activeField = 1 },
-                onPriceClick = { activeField = 2 },
-                onClearCardClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    qty1 = ""
-                    price1 = ""
-                    activeField = 1
-                },
-                unitPriceText = result.unitText1
-            )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(30.dp),
-                contentAlignment = Alignment.Center
+            // ПОРТРЕТНАЯ ОРИЕНТАЦИЯ
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (result.bannerText.isNotEmpty()) {
+                ProductCard(
+                    modifier = Modifier.weight(1f),
+                    indexNumber = "1",
+                    backgroundColor = card1Color,
+                    borderColor = result.card1Border,
+                    quantity = qty1,
+                    price = price1,
+                    isQtyActive = (activeField == 1),
+                    isPriceActive = (activeField == 2),
+                    onQtyClick = { activeField = 1 },
+                    onPriceClick = { activeField = 2 },
+                    onClearCardClick = {
+                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                        qty1 = ""
+                        price1 = ""
+                        activeField = 1
+                    },
+                    unitPriceText = result.unitText1
+                )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
                         text = result.bannerText,
-                        fontSize = 19.sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = result.bannerColor
                     )
                 }
-            }
-            ProductCard(
-                modifier = Modifier.weight(1f),
-                indexNumber = "2",
-                backgroundColor = card2Color,
-                borderColor = result.card2Border,
-                quantity = qty2,
-                price = price2,
-                isQtyActive = (activeField == 3),
-                isPriceActive = (activeField == 4),
-                onQtyClick = { activeField = 3 },
-                onPriceClick = { activeField = 4 },
-                onClearCardClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    qty2 = ""
-                    price2 = ""
-                    activeField = 3
-                },
-                unitPriceText = result.unitText2
-            )
-            CustomKeyboard(
-                modifier = Modifier.weight(1.35f),
-                onKeyClick = { key -> onKeyPress(key) }
-            )
-        }
-    }
-}
 
-@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
-@Composable
-fun PriceComparatorPreview() {
-    PriceComparatorTheme(darkTheme = true) {
-        PriceComparatorScreen(isDarkTheme = true, onToggleTheme = {})
+                ProductCard(
+                    modifier = Modifier.weight(1f),
+                    indexNumber = "2",
+                    backgroundColor = card2Color,
+                    borderColor = result.card2Border,
+                    quantity = qty2,
+                    price = price2,
+                    isQtyActive = (activeField == 3),
+                    isPriceActive = (activeField == 4),
+                    onQtyClick = { activeField = 3 },
+                    onPriceClick = { activeField = 4 },
+                    onClearCardClick = {
+                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                        qty2 = ""
+                        price2 = ""
+                        activeField = 3
+                    },
+                    unitPriceText = result.unitText2
+                )
+
+                CustomKeyboard(
+                    modifier = Modifier.weight(1.3f),
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = {
+                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                        onToggleTheme()
+                    },
+                    onKeyClick = { key -> onKeyPress(key) }
+                )
+            }
+        }
     }
 }

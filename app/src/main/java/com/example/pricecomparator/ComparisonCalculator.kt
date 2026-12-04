@@ -12,7 +12,7 @@ data class ComparisonResult(
     val card2Color: Color,
     val card1Border: Color,
     val card2Border: Color,
-    val bannerText: String = "",
+    val bannerText: String = "Или",
     val bannerColor: Color
 )
 
@@ -40,12 +40,10 @@ fun calculateComparison(
     var card2Bg = colors.cardBg
     var card1Bdr = colors.cardBorder
     var card2Bdr = colors.cardBorder
-    var bannerText = ""
-    var bannerColor = colors.winText
+    var bannerText = "Или"
+    var bannerColor = colors.secondaryText
 
     if (unitPrice1 != null && unitPrice2 != null) {
-        // Сравниваем значения, округлённые до 2 знаков после запятой (в копейках),
-        // чтобы совпадение на экране всегда совпадало с вердиктом
         val cents1 = (unitPrice1 * 100.0).roundToInt()
         val cents2 = (unitPrice2 * 100.0).roundToInt()
 
