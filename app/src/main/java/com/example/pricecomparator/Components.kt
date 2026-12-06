@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -96,6 +95,13 @@ fun ProductCard(
     val animatedBg by animateColorAsState(targetValue = backgroundColor, label = "cardBg")
     val animatedBorder by animateColorAsState(targetValue = borderColor, label = "cardBorder")
 
+    // Подстраиваем цвет подписей внутри карточки при победе или равенстве цен
+    val cardTextColor = when (backgroundColor) {
+        colors.winBg -> colors.winText
+        colors.tieBg -> colors.tieText
+        else -> colors.secondaryText
+    }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -103,44 +109,26 @@ fun ProductCard(
             .background(animatedBg)
             .border(1.5.dp, animatedBorder, RoundedCornerShape(20.dp))
             .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // Верхняя строка: номер слева, справа — бейдж с ценой за единицу и кнопка очистки
+        // Верхняя строка: номер слева и кнопка очистки справа
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(30.dp),
+                .height(26.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = "Вариант $indexNumber",
                 style = MaterialTheme.typography.labelMedium,
-                color = colors.secondaryText
+                color = cardTextColor
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (unitPriceText.isNotEmpty()) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.badgeBg)
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = unitPriceText,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = colors.badgeText,
-                        maxLines = 1
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-            }
-
             Box(
                 modifier = Modifier
-                    .size(30.dp)
+                    .size(28.dp)
                     .clip(CircleShape)
                     .clickable { onClearCardClick() },
                 contentAlignment = Alignment.Center
@@ -154,48 +142,60 @@ fun ProductCard(
             }
         }
 
-        // Основная область ввода (центрирована по вертикали, поля компактной высоты)
-        Box(
+        // Основная область ввода
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LargeInputBox(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                value = quantity,
+                placeholder = "Вес / шт",
+                isActive = isQtyActive,
+                onClick = onQtyClick
+            )
+
+            Text(
+                text = "за",
+                style = MaterialTheme.typography.bodyLarge,
+                color = cardTextColor
+            )
+
+            LargeInputBox(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                value = price,
+                placeholder = "Цена",
+                isActive = isPriceActive,
+                onClick = onPriceClick
+            )
+
+            Text(
+                text = "₽",
+                style = MaterialTheme.typography.bodyLarge,
+                color = cardTextColor
+            )
+        }
+
+        // Нижняя строка: "Х ₽ / за ед." по центру карточки
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(20.dp),
             contentAlignment = Alignment.Center
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                LargeInputBox(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp),
-                    value = quantity,
-                    placeholder = "Вес / шт",
-                    isActive = isQtyActive,
-                    onClick = onQtyClick
-                )
-
+            if (unitPriceText.isNotEmpty()) {
                 Text(
-                    text = "за",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.secondaryText
-                )
-
-                LargeInputBox(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp),
-                    value = price,
-                    placeholder = "Цена",
-                    isActive = isPriceActive,
-                    onClick = onPriceClick
-                )
-
-                Text(
-                    text = "₽",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.secondaryText
+                    text = unitPriceText,
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
+                    color = cardTextColor,
+                    maxLines = 1
                 )
             }
         }
@@ -222,7 +222,7 @@ fun LargeInputBox(
     val borderWidth = if (isActive) 2.dp else 1.dp
 
     // Автоматически уменьшаем шрифт только если число перестаёт помещаться в строку
-    var fontSizeSp by remember(value) { mutableFloatStateOf(26f) }
+    var fontSizeSp by remember(value) { mutableFloatStateOf(30f) }
 
     Box(
         modifier = modifier
@@ -300,8 +300,7 @@ fun CustomKeyboard(
                 }
             }
         }
-
-        // Нижние 2 ряда: слева сетка (1 2 3 / 0 .), справа высокая кнопка "→"
+// Нижние 2 ряда: слева сетка (1 2 3 / 0 .), справа высокая кнопка "→"
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -314,7 +313,7 @@ fun CustomKeyboard(
                     .fillMaxHeight(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Ряд 1 2 3
+// Ряд 1 2 3
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -331,7 +330,7 @@ fun CustomKeyboard(
                         )
                     }
                 }
-                // Ряд 0 (широкая) и .
+// Ряд 0 (широкая) и .
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -354,8 +353,8 @@ fun CustomKeyboard(
                     )
                 }
             }
-
-            // Высокая кнопка перехода к следующему полю
+// Высокая кнопка перехода к следующему полю
+            val isDark = colors.background == Color(0xFF121212)
             Button(
                 onClick = { onKeyClick("→") },
                 modifier = Modifier
@@ -365,8 +364,8 @@ fun CustomKeyboard(
                 contentPadding = PaddingValues(0.dp),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.accent,
-                    contentColor = colors.accentContent
+                    containerColor = if (isDark) colors.accent else colors.winBg,
+                    contentColor = if (isDark) colors.accentContent else colors.winText
                 )
             ) {
                 Icon(
@@ -391,7 +390,6 @@ private fun KeyboardKey(
         "C" -> colors.clearKeyBg to colors.clearKeyText
         else -> colors.keyBg to colors.keyText
     }
-
     Button(
         onClick = onClick,
         modifier = modifier.border(1.dp, colors.keyBorder, RoundedCornerShape(14.dp)),

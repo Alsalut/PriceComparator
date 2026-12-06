@@ -3,53 +3,52 @@ package com.example.pricecomparator.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // ==========================================
-// 1. ТЁМНАЯ ТЕМА ("Графит и Янтарь")
+// 1. ТЁМНАЯ ТЕМА (цвета как на 1-м скриншоте)
 // ==========================================
-val DarkBg = Color(0xFF121212)             // Ваш базовый тёмный фон
-val DarkCardBg = Color(0xFF262626)         // Ваш графитовый оттенок для карточек и клавиш
-val DarkCardBorder = Color(0xFF383838)     // Мягкая граница карточки
-val DarkInputBg = Color(0xFF181818)        // Утопленное поле ввода
-val DarkInputActiveBg = Color(0xFF2E261A)  // Тёплая подсветка активного поля
+val DarkBg = Color(0xFF121212)             // Основной фон
+val DarkCardBg = Color(0xFF1E1E1E)         // Карточка
+val DarkCardBorder = Color(0xFF2E2E2E)     // Граница карточки
+val DarkInputBg = Color(0xFF161616)        // Неактивное поле ввода
+val DarkInputActiveBg = Color(0xFF2B2216)  // Активное поле с тёплым оттенком
 
-val DarkTextPrimary = Color(0xFFFFB74D)    // Ваш основной янтарный цвет текста и цифр
-val DarkTextSecondary = Color(0x99FFB74D)  // Приглушённый янтарный для "за", "руб", номера
-val DarkAmberAccent = Color(0xFFFFB74D)    // Янтарный акцент для фокуса и кнопки "Далее"
+val DarkTextPrimary = Color(0xFFFFB74D)    // Янтарные цифры
+val DarkTextSecondary = Color(0xFF9E9E9E)  // Серый текст ("Вариант 1", "за", "₽", "Или")
+val DarkAmberAccent = Color(0xFFFFB74D)    // Рамка активного поля, иконка темы и кнопка "→"
 
-val DarkKeyBg = Color(0xFF262626)          // Клавиши цифр в цвет карточек
-val DarkKeyActionBg = Color(0xFF303030)    // Чуть более светлый графит для Backspace
-val DarkDangerBg = Color(0xFF332020)       // Сдержанный тёмно-бордовый фон для "C"
-val DarkDangerText = Color(0xFFE57373)     // Мягкий кораллово-красный
-
-val DarkWinBg = Color(0xFF2D2518)          // Победа: тёплый янтарно-графитовый оттенок
-val DarkWinBorder = Color(0xFFFFB74D)
-val DarkWinText = Color(0xFFFFB74D)
-
-val DarkTieBg = Color(0xFF262626)          // Ничья: спокойный графит
-val DarkTieBorder = Color(0x80FFB74D)
-val DarkTieText = Color(0xCCFFB74D)
+val DarkKeyBg = Color(0xFF242424)          // Клавиши цифр
+val DarkKeyActionBg = Color(0xFF242424)    // Клавиша Backspace
+val DarkDangerBg = Color(0xFF242424)       // Фон кнопки "C"
+val DarkDangerText = Color(0xFFE57373)     // Красная буква "C" и иконка корзины
 
 // ==========================================
-// 2. СВЕТЛАЯ ТЕМА ("Минималистичный тёплый")
+// 2. СВЕТЛАЯ ТЕМА (цвета как на 2-м скриншоте)
 // ==========================================
-val LightBg = Color(0xFFF5F5F5)            // Спокойный светло-серый фон
-val LightCardBg = Color(0xFFFFFFFF)        // Чистая белая карточка
-val LightCardBorder = Color(0xFFE0E0E0)    // Нейтральная рамка
-val LightInputBg = Color(0xFFF0F0F0)       // Утопленное поле ввода
-val LightInputActiveBg = Color(0xFFFFF8E1) // Лёгкий янтарный оттенок активного поля
+val LightBg = Color(0xFFF3F4F6)            // Светло-серый фон
+val LightCardBg = Color(0xFFFFFFFF)        // Белая карточка
+val LightCardBorder = Color(0xFFE2E4E8)    // Граница карточки
+val LightInputBg = Color(0xFFF1F2F4)       // Неактивное поле ввода
+val LightInputActiveBg = Color(0xFFE3F2FD) // Нежно-голубое активное поле
+val LightInputActiveBorder = Color(0xFF0277BD) // Синяя рамка активного поля
 
-val LightTextPrimary = Color(0xFF212121)   // Тёмный графит для цифр
-val LightTextSecondary = Color(0xFF757575) // Спокойный серый для подписей
-val LightMintAccent = Color(0xFFE65100)    // Глубокий янтарно-оранжевый акцент
+val LightTextPrimary = Color(0xFF1C2430)   // Тёмные цифры в поле ввода
+val LightTextSecondary = Color(0xFF6B7280) // Серый текст подписей
+val LightMintAccent = Color(0xFF0277BD)    // Синий акцент для цифр и иконки темы
 
-val LightKeyBg = Color(0xFFFFFFFF)         // Чистые белые клавиши
-val LightKeyActionBg = Color(0xFFEAEAEA)   // Светло-серый для Backspace
-val LightDangerBg = Color(0xFFFDECEC)      // Нежно-розовый для "C"
-val LightDangerText = Color(0xFFD32F2F)    // Аккуратный красный
+val LightKeyBg = Color(0xFFE3F2FD)         // Голубые клавиши цифр
+val LightKeyActionBg = Color(0xFFFEF0C7)   // Кремово-жёлтая клавиша Backspace
+val LightKeyActionText = Color(0xFFD97706) // Янтарный значок Backspace
+val LightDangerBg = Color(0xFFFCE4E4)      // Нежно-розовая кнопка "C"
+val LightDangerText = Color(0xFFD32F2F)    // Красная буква "C" и корзина
 
-val LightWinBg = Color(0xFFFFF3E0)         // Победа: мягкий янтарный фон
-val LightWinBorder = Color(0xFFE65100)
-val LightWinText = Color(0xFFE65100)
+// ==========================================
+// 3. ЕДИНЫЕ ЦВЕТА ПОБЕДЫ И НИЧЬЕЙ (для обеих тем)
+// ==========================================
+// Зелёный — как клавиша "Стрелка" на светлом скриншоте
+val SharedWinBg = Color(0xFFD4EDDA)
+val SharedWinBorder = Color(0xFF28A745)
+val SharedWinText = Color(0xFF1B7E32)
 
-val LightTieBg = Color(0xFFF5F5F5)         // Ничья: нейтральный серый
-val LightTieBorder = Color(0xFFBDBDBD)
-val LightTieText = Color(0xFF424242)
+// Голубой — как цифровые клавиши на светлом скриншоте
+val SharedTieBg = Color(0xFFE3F2FD)
+val SharedTieBorder = Color(0xFF0288D1)
+val SharedTieText = Color(0xFF0277BD)
