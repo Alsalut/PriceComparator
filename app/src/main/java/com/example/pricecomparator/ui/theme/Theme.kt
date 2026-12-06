@@ -19,15 +19,17 @@ data class AppColors(
     val inputActiveBorder: Color,
     val primaryText: Color,
     val secondaryText: Color,
-    val accentText: Color,
+    val accent: Color,
+    val accentContent: Color,
+    val badgeBg: Color,
+    val badgeText: Color,
     val keyBg: Color,
+    val keyBorder: Color,
     val keyText: Color,
     val backspaceKeyBg: Color,
     val backspaceKeyText: Color,
     val clearKeyBg: Color,
     val clearKeyText: Color,
-    val nextKeyBg: Color,
-    val nextKeyText: Color,
     val deleteIconTint: Color,
     val winBg: Color,
     val winBorder: Color,
@@ -38,57 +40,61 @@ data class AppColors(
 )
 
 val DarkAppColors = AppColors(
-    background = DarkBackground,
-    cardBg = DarkSurface,
-    cardBorder = DarkBorder,
-    inputBg = Color(0xFF1C1C1C),
-    inputActiveBg = Color(0xFF2E261A),
-    inputActiveBorder = DarkAmberText,
-    primaryText = DarkAmberText,
-    secondaryText = Color(0xFFA3A3A3),
-    accentText = DarkAmberText,
-    keyBg = DarkSurface,
-    keyText = DarkAmberText,
-    backspaceKeyBg = DarkSurfaceVariant,
-    backspaceKeyText = DarkAmberText,
-    clearKeyBg = DarkSurfaceVariant,
-    clearKeyText = Color(0xFFE57373),
-    nextKeyBg = DarkAmberText,
-    nextKeyText = DarkBackground,
-    deleteIconTint = Color(0xFFE57373),
+    background = DarkBg,
+    cardBg = DarkCardBg,
+    cardBorder = DarkCardBorder,
+    inputBg = DarkInputBg,
+    inputActiveBg = DarkInputActiveBg,
+    inputActiveBorder = DarkAmberAccent,
+    primaryText = DarkTextPrimary,
+    secondaryText = DarkTextSecondary,
+    accent = DarkAmberAccent,
+    accentContent = Color(0xFF111315),
+    badgeBg = Color(0xFF262B33),
+    badgeText = DarkAmberAccent,
+    keyBg = DarkKeyBg,
+    keyBorder = Color(0xFF2E333B),
+    keyText = DarkTextPrimary,
+    backspaceKeyBg = DarkKeyActionBg,
+    backspaceKeyText = DarkTextPrimary,
+    clearKeyBg = DarkDangerBg,
+    clearKeyText = DarkDangerText,
+    deleteIconTint = DarkTextSecondary,
     winBg = DarkWinBg,
     winBorder = DarkWinBorder,
-    winText = Color(0xFF81C784),
+    winText = DarkWinText,
     tieBg = DarkTieBg,
     tieBorder = DarkTieBorder,
-    tieText = Color(0xFF64B5F6)
+    tieText = DarkTieText
 )
 
 val LightAppColors = AppColors(
-    background = LightBackground,
-    cardBg = LightSurface,
-    cardBorder = LightBorder,
-    inputBg = Color(0xFFFAFAFA),
-    inputActiveBg = BlueBackground,
-    inputActiveBorder = BlueText,
-    primaryText = LightPrimaryText,
-    secondaryText = LightSecondaryText,
-    accentText = BlueText,
-    keyBg = BlueBackground,
-    keyText = BlueText,
-    backspaceKeyBg = OrangeBackground,
-    backspaceKeyText = YellowText,
-    clearKeyBg = PinkBackground,
-    clearKeyText = RedText,
-    nextKeyBg = GreenBackground,
-    nextKeyText = GreenText,
-    deleteIconTint = RedText,
-    winBg = GreenBackground,
-    winBorder = Color(0xFF4ADE80),
-    winText = GreenText,
-    tieBg = BlueBackground,
-    tieBorder = Color(0xFF38BDF8),
-    tieText = BlueText
+    background = LightBg,
+    cardBg = LightCardBg,
+    cardBorder = LightCardBorder,
+    inputBg = LightInputBg,
+    inputActiveBg = LightInputActiveBg,
+    inputActiveBorder = LightMintAccent,
+    primaryText = LightTextPrimary,
+    secondaryText = LightTextSecondary,
+    accent = LightMintAccent,
+    accentContent = Color.White,
+    badgeBg = Color(0xFFEAF5F3),
+    badgeText = Color(0xFF1F7A6E),
+    keyBg = LightKeyBg,
+    keyBorder = LightCardBorder,
+    keyText = LightTextPrimary,
+    backspaceKeyBg = LightKeyActionBg,
+    backspaceKeyText = LightTextPrimary,
+    clearKeyBg = LightDangerBg,
+    clearKeyText = LightDangerText,
+    deleteIconTint = LightTextSecondary,
+    winBg = LightWinBg,
+    winBorder = LightWinBorder,
+    winText = LightWinText,
+    tieBg = LightTieBg,
+    tieBorder = LightTieBorder,
+    tieText = LightTieText
 )
 
 val LocalAppColors = staticCompositionLocalOf { DarkAppColors }
@@ -100,12 +106,16 @@ fun PriceComparatorTheme(
 ) {
     val appColors = if (darkTheme) DarkAppColors else LightAppColors
     val materialScheme = if (darkTheme) {
-        darkColorScheme(background = DarkBackground, surface = DarkSurface, primary = DarkAmberText)
+        darkColorScheme(
+            background = DarkBg,
+            surface = DarkCardBg,
+            primary = DarkAmberAccent
+        )
     } else {
         lightColorScheme(
-            background = LightBackground,
-            surface = LightSurface,
-            primary = BlueText
+            background = LightBg,
+            surface = LightCardBg,
+            primary = LightMintAccent
         )
     }
 

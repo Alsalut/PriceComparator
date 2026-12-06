@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -68,6 +69,11 @@ fun PriceComparatorScreen(
         }
     }
 
+    fun handleToggleTheme() {
+        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        onToggleTheme()
+    }
+
     fun onKeyPress(key: String) {
         view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         val current = getValueByIndex(activeField)
@@ -92,7 +98,6 @@ fun PriceComparatorScreen(
             }
 
             "." -> {
-                // Точку ставим, только если она не 5-й (последний) символ и её ещё нет
                 if (!current.contains(".") && current.length < 4) {
                     val updated = if (current.isEmpty()) "0." else "$current."
                     setCurrentValue(updated)
@@ -100,7 +105,6 @@ fun PriceComparatorScreen(
             }
 
             else -> {
-                // Ограничиваем ввод 5 символами
                 if (current.length < 5) {
                     val updated = if (current == "0") key else current + key
                     setCurrentValue(updated)
@@ -114,7 +118,7 @@ fun PriceComparatorScreen(
             .fillMaxSize()
             .background(colors.background)
             .systemBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         if (isLandscape) {
             // АЛЬБОМНАЯ ОРИЕНТАЦИЯ
@@ -183,24 +187,56 @@ fun PriceComparatorScreen(
                     )
                 }
 
-                CustomKeyboard(
+                Column(
                     modifier = Modifier
                         .weight(0.9f)
                         .fillMaxHeight(),
-                    isDarkTheme = isDarkTheme,
-                    onToggleTheme = {
-                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                        onToggleTheme()
-                    },
-                    onKeyClick = { key -> onKeyPress(key) }
-                )
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        ThemeToggleButton(
+                            isDarkTheme = isDarkTheme,
+                            onToggleTheme = ::handleToggleTheme
+                        )
+                    }
+
+                    CustomKeyboard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        onKeyClick = ::onKeyPress
+                    )
+                }
             }
         } else {
             // ПОРТРЕТНАЯ ОРИЕНТАЦИЯ
             Column(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                // Верхняя панель: заголовок + переключатель темы
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Сравнение цен",
+                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 19.sp),
+                        color = colors.primaryText,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    ThemeToggleButton(
+                        isDarkTheme = isDarkTheme,
+                        onToggleTheme = ::handleToggleTheme
+                    )
+                }
+
                 ProductCard(
                     modifier = Modifier.weight(1f),
                     indexNumber = "1",
@@ -224,7 +260,7 @@ fun PriceComparatorScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(32.dp),
+                        .height(30.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -256,13 +292,8 @@ fun PriceComparatorScreen(
                 )
 
                 CustomKeyboard(
-                    modifier = Modifier.weight(1.3f),
-                    isDarkTheme = isDarkTheme,
-                    onToggleTheme = {
-                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                        onToggleTheme()
-                    },
-                    onKeyClick = { key -> onKeyPress(key) }
+                    modifier = Modifier.weight(1.32f),
+                    onKeyClick = ::onKeyPress
                 )
             }
         }

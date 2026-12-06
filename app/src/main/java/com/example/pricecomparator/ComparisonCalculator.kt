@@ -35,7 +35,7 @@ fun calculateComparison(
         if (unitPrice1 != null) String.format(Locale.US, "%.2f ₽ / ед.", unitPrice1) else ""
     val unitText2 =
         if (unitPrice2 != null) String.format(Locale.US, "%.2f ₽ / ед.", unitPrice2) else ""
-
+    
     var card1Bg = colors.cardBg
     var card2Bg = colors.cardBg
     var card1Bdr = colors.cardBorder
