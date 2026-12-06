@@ -25,11 +25,6 @@
             android:pathData="M31,34 h46 a2,2 0 0 1 2,2 v0 a2,2 0 0 1 -2,2 H31 a2,2 0 0 1 -2,-2 v0 a2,2 0 0 1 2,-2 z" />
     </group>
 
-    <!-- Шарнир-ось в центре коромысла -->
-    <path
-        android:fillColor="#FEF3C7"
-        android:pathData="M54,36 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
-
     <!-- Левая чаша (выше — дороже) -->
     <path
         android:pathData="M33,32 L26,47 M33,32 L40,47"
