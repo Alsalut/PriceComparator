@@ -98,14 +98,14 @@ fun PriceComparatorScreen(
             }
 
             "." -> {
-                if (!current.contains(".") && current.length < 4) {
+                if (!current.contains(".") && current.length < 6) {
                     val updated = if (current.isEmpty()) "0." else "$current."
                     setCurrentValue(updated)
                 }
             }
 
             else -> {
-                if (current.length < 5) {
+                if (current.length < 7) {
                     val updated = if (current == "0") key else current + key
                     setCurrentValue(updated)
                 }

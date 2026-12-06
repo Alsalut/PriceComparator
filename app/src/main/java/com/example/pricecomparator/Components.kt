@@ -154,45 +154,50 @@ fun ProductCard(
             }
         }
 
-        // Основная область ввода
-        Row(
+        // Основная область ввода (центрирована по вертикали, поля компактной высоты)
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            contentAlignment = Alignment.Center
         ) {
-            LargeInputBox(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                value = quantity,
-                placeholder = "Вес / шт",
-                isActive = isQtyActive,
-                onClick = onQtyClick
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                LargeInputBox(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(52.dp),
+                    value = quantity,
+                    placeholder = "Вес / шт",
+                    isActive = isQtyActive,
+                    onClick = onQtyClick
+                )
 
-            Text(
-                text = "за",
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.secondaryText
-            )
+                Text(
+                    text = "за",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.secondaryText
+                )
 
-            LargeInputBox(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                value = price,
-                placeholder = "Цена",
-                isActive = isPriceActive,
-                onClick = onPriceClick
-            )
+                LargeInputBox(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(52.dp),
+                    value = price,
+                    placeholder = "Цена",
+                    isActive = isPriceActive,
+                    onClick = onPriceClick
+                )
 
-            Text(
-                text = "₽",
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.secondaryText
-            )
+                Text(
+                    text = "₽",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.secondaryText
+                )
+            }
         }
     }
 }
@@ -217,7 +222,7 @@ fun LargeInputBox(
     val borderWidth = if (isActive) 2.dp else 1.dp
 
     // Автоматически уменьшаем шрифт только если число перестаёт помещаться в строку
-    var fontSizeSp by remember(value) { mutableFloatStateOf(30f) }
+    var fontSizeSp by remember(value) { mutableFloatStateOf(26f) }
 
     Box(
         modifier = modifier

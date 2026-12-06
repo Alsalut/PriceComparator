@@ -5,66 +5,75 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Опора качелей по центру снизу -->
-    <path
-        android:fillColor="#FBBF24"
-        android:pathData="M54,55 42,78 H66 Z" />
-
-    <!-- Перекладина качелей: левый край выше, правый ниже (перевес вправо) -->
+    <!-- Вся композиция помещена в безопасную зону (Safe Zone 66x66dp) -->
     <group
         android:pivotX="54"
-        android:pivotY="55"
-        android:rotation="20">
+        android:pivotY="54"
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:translationY="2dp">
+
+        <!-- Опора качелей (графит как карточки тёмной темы) -->
         <path
-            android:fillColor="#FBBF24"
-            android:pathData="M24,52.2 h60 a2.8,2.8 0 0 1 2.8,2.8 v0 a2.8,2.8 0 0 1 -2.8,2.8 H24 a2.8,2.8 0 0 1 -2.8,-2.8 v0 a2.8,2.8 0 0 1 2.8,-2.8 z" />
+            android:fillColor="#FFB74D"
+            android:pathData="M54,56 L43,77 H65 Z" />
+
+        <!-- Перекладина качелей: перевес вправо -->
+        <group
+            android:pivotX="54"
+            android:pivotY="56"
+            android:rotation="18">
+            <path
+                android:fillColor="#FFB74D"
+                android:pathData="M24,53.4 h60 a2.6,2.6 0 0 1 2.6,2.6 v0 a2.6,2.6 0 0 1 -2.6,2.6 H24 a2.6,2.6 0 0 1 -2.6,-2.6 v0 a2.6,2.6 0 0 1 2.6,-2.6 z" />
+        </group>
+
+        <!-- Шарнир на вершине опоры -->
+        <path
+            android:fillColor="#FEF3C7"
+            android:pathData="M54,56 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+
+        <!-- Маленький "$" слева (приглушённый тёплый графит) -->
+        <group
+            android:pivotX="32"
+            android:pivotY="37"
+            android:scaleX="0.72"
+            android:scaleY="0.72"
+            android:translationY="-3dp">
+            <path
+                android:fillColor="@android:color/transparent"
+                android:pathData="M32,18 v32"
+                android:strokeWidth="3.8"
+                android:strokeColor="#6E6A63"
+                android:strokeLineCap="round" />
+            <path
+                android:fillColor="@android:color/transparent"
+                android:pathData="M37.8,27.5 c0,-3 -2.4,-4.8 -5.8,-4.8 c-3.4,0 -5.8,2 -5.8,4.7 c0,2.9 2.4,4.1 5.8,5 c3.5,0.9 6,2.2 6,5.2 c0,3.1 -2.6,5 -6.1,5 c-3.4,0 -5.9,-1.8 -6.3,-4.8"
+                android:strokeWidth="3.8"
+                android:strokeColor="#6E6A63"
+                android:strokeLineCap="round" />
+        </group>
+
+        <!-- Большой "$" справа (насыщенный янтарь — перевесил) -->
+        <group
+            android:pivotX="75"
+            android:pivotY="44"
+            android:scaleX="1.08"
+            android:scaleY="1.08"
+            android:translationY="4dp">
+            <path
+                android:fillColor="@android:color/transparent"
+                android:pathData="M75,19 v40"
+                android:strokeWidth="4.4"
+                android:strokeColor="#34D399"
+                android:strokeLineCap="round" />
+            <path
+                android:fillColor="@android:color/transparent"
+                android:pathData="M82.8,30 c0,-3.8 -3.2,-6.2 -7.8,-6.2 c-4.6,0 -7.8,2.6 -7.8,6.2 c0,3.9 3.2,5.5 7.8,6.7 c4.7,1.2 8,2.9 8,6.9 c0,4.1 -3.4,6.7 -8.2,6.7 c-4.6,0 -8,-2.5 -8.5,-6.4"
+                android:strokeWidth="4.4"
+                android:strokeColor="#34D399"
+                android:strokeLineCap="round" />
+        </group>
+
     </group>
-
-    <!-- Шарнир на вершине опоры -->
-    <path
-        android:fillColor="#FEF3C7"
-        android:pathData="M54,55 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
-
-    <!-- Маленький вертикальный "$" слева (на приподнятом краю качелей) -->
-    <group
-        android:pivotX="32"
-        android:pivotY="37"
-        android:scaleX="0.72"
-        android:scaleY="0.72"
-        android:translationY="-4dp">
-        <path
-            android:fillColor="@android:color/transparent"
-            android:pathData="M32,18 v32"
-            android:strokeWidth="3.6"
-            android:strokeColor="#94A3B8"
-            android:strokeLineCap="round" />
-        <path
-            android:fillColor="@android:color/transparent"
-            android:pathData="M37.8,27.5 c0,-3 -2.4,-4.8 -5.8,-4.8 c-3.4,0 -5.8,2 -5.8,4.7 c0,2.9 2.4,4.1 5.8,5 c3.5,0.9 6,2.2 6,5.2 c0,3.1 -2.6,5 -6.1,5 c-3.4,0 -5.9,-1.8 -6.3,-4.8"
-            android:strokeWidth="3.6"
-            android:strokeColor="#94A3B8"
-            android:strokeLineCap="round" />
-    </group>
-
-    <!-- Большой вертикальный "$" справа (ниже — перевесил на опущенном краю) -->
-    <group
-        android:pivotX="76"
-        android:pivotY="44"
-        android:scaleX="1.15"
-        android:scaleY="1.15"
-        android:translationY="4dp">
-        <path
-            android:fillColor="@android:color/transparent"
-            android:pathData="M76,19 v40"
-            android:strokeWidth="4.2"
-            android:strokeColor="#34D399"
-            android:strokeLineCap="round" />
-        <path
-            android:fillColor="@android:color/transparent"
-            android:pathData="M83.8,30 c0,-3.8 -3.2,-6.2 -7.8,-6.2 c-4.6,0 -7.8,2.6 -7.8,6.2 c0,3.9 3.2,5.5 7.8,6.7 c4.7,1.2 8,2.9 8,6.9 c0,4.1 -3.4,6.7 -8.2,6.7 c-4.6,0 -8,-2.5 -8.5,-6.4"
-            android:strokeWidth="4.2"
-            android:strokeColor="#34D399"
-            android:strokeLineCap="round" />
-    </group>
-
 </vector>
