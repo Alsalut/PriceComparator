@@ -3,52 +3,59 @@ package com.example.pricecomparator.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // ==========================================
-// 1. ТЁМНАЯ ТЕМА (цвета как на 1-м скриншоте)
+// 1. МОНОХРОМНАЯ РОЗОВАЯ ТЕМА (Casio SL-310UC)
 // ==========================================
-val DarkBg = Color(0xFF121212)             // Основной фон
-val DarkCardBg = Color(0xFF1E1E1E)         // Карточка
-val DarkCardBorder = Color(0xFF2E2E2E)     // Граница карточки
-val DarkInputBg = Color(0xFF161616)        // Неактивное поле ввода
-val DarkInputActiveBg = Color(0xFF2B2216)  // Активное поле с тёплым оттенком
+val CasioPinkBg = Color(0xFFC2386E)            // Основной корпус калькулятора
+val CasioPinkCardBg = Color(0xFFCE487D)        // Подложка карточек
+val CasioPinkCardBorder = Color(0xFFA8295B)    // Контур карточки
 
-val DarkTextPrimary = Color(0xFFFFB74D)    // Янтарные цифры
-val DarkTextSecondary = Color(0xFF9E9E9E)  // Серый текст ("Вариант 1", "за", "₽", "Или")
-val DarkAmberAccent = Color(0xFFFFB74D)    // Рамка активного поля, иконка темы и кнопка "→"
+val CasioKeypadBlockBg = Color(0xFFD65287)     // Выпуклый приподнятый блок клавиатуры
+val CasioKeypadHighlight = Color(0xFFE573A0)   // Светлый верхний блик выпуклой панели
 
-val DarkKeyBg = Color(0xFF242424)          // Клавиши цифр
-val DarkKeyActionBg = Color(0xFF242424)    // Клавиша Backspace
-val DarkDangerBg = Color(0xFF242424)       // Фон кнопки "C"
-val DarkDangerText = Color(0xFFE57373)     // Красная буква "C" и иконка корзины
+val CasioLcdBg = Color(0xFFEAECEB)             // Неактивный ЖК-дисплей (светлый)
+val CasioLcdActiveBg = Color(0xFFD5D9D7)       // Активный ЖК-дисплей (более тёмный при фокусе)
+val CasioLcdActiveBorder = Color(0xFFFFFFFF)   // Белая рамка активного дисплея
+val CasioLcdWinBg = Color(0xFF98E2B0)          // Насыщенный зелёный фон дисплея победителя
 
-// ==========================================
-// 2. СВЕТЛАЯ ТЕМА (цвета как на 2-м скриншоте)
-// ==========================================
-val LightBg = Color(0xFFF3F4F6)            // Светло-серый фон
-val LightCardBg = Color(0xFFFFFFFF)        // Белая карточка
-val LightCardBorder = Color(0xFFE2E4E8)    // Граница карточки
-val LightInputBg = Color(0xFFF1F2F4)       // Неактивное поле ввода
-val LightInputActiveBg = Color(0xFFE3F2FD) // Нежно-голубое активное поле
-val LightInputActiveBorder = Color(0xFF0277BD) // Синяя рамка активного поля
+val CasioTextOnLcd = Color(0xFF181B1A)         // Изящно-тонкие тёмные цифры на дисплее
+val CasioTextOnBody = Color(0xFFFFFFFF)        // Белый заголовок
+val CasioTextSecondary = Color(0xEBFFFFFF)     // Белые подписи ("Вариант 1", "за", "₽")
 
-val LightTextPrimary = Color(0xFF1C2430)   // Тёмные цифры в поле ввода
-val LightTextSecondary = Color(0xFF6B7280) // Серый текст подписей
-val LightMintAccent = Color(0xFF0277BD)    // Синий акцент для цифр и иконки темы
+val CasioKeyDigitBg = Color(0xFFBA3F70)        // Цифровые клавиши (0-9, .)
+val CasioKeyDigitBorder = Color(0xFF9E2D5A)    // Контур клавиши
+val CasioKeyBackspaceBg = Color(0xFFA63260)    // Клавиша Backspace
+val CasioKeyClearBg = Color(0xFF87244D)        // Тёмно-ягодная клавиша "C"
+val CasioKeyNextBg = Color(0xFF992A57)         // Клавиша "→"
 
-val LightKeyBg = Color(0xFFE3F2FD)         // Голубые клавиши цифр
-val LightKeyActionBg = Color(0xFFFEF0C7)   // Кремово-жёлтая клавиша Backspace
-val LightKeyActionText = Color(0xFFD97706) // Янтарный значок Backspace
-val LightDangerBg = Color(0xFFFCE4E4)      // Нежно-розовая кнопка "C"
-val LightDangerText = Color(0xFFD32F2F)    // Красная буква "C" и корзина
+val CasioBannerWinText = Color(0xFF69F0AE)     // Яркий насыщенный мятно-зелёный для "Выгода %"
 
 // ==========================================
-// 3. ЕДИНЫЕ ЦВЕТА ПОБЕДЫ И НИЧЬЕЙ (для обеих тем)
+// 2. СВЕТЛАЯ ТЕМА
 // ==========================================
-// Зелёный — как клавиша "Стрелка" на светлом скриншоте
-val SharedWinBg = Color(0xFFD4EDDA)
-val SharedWinBorder = Color(0xFF28A745)
-val SharedWinText = Color(0xFF1B7E32)
+val LightBg = Color(0xFFF3F4F6)
+val LightCardBg = Color(0xFFFFFFFF)
+val LightCardBorder = Color(0xFFE2E4E8)
+val LightInputBg = Color(0xFFF4F5F7)           // Неактивное поле (светлое)
+val LightInputActiveBg = Color(0xFFD6E8F8)     // Активное поле (более тёмное при фокусе)
+val LightInputActiveBorder = Color(0xFF0277BD)
 
-// Голубой — как цифровые клавиши на светлом скриншоте
-val SharedTieBg = Color(0xFFE3F2FD)
+val LightTextPrimary = Color(0xFF1C2430)
+val LightTextSecondary = Color(0xFF6B7280)
+val LightMintAccent = Color(0xFF0277BD)
+
+val LightKeyBg = Color(0xFFE3F2FD)
+val LightKeyActionBg = Color(0xFFFEF0C7)
+val LightKeyActionText = Color(0xFFD97706)
+val LightDangerBg = Color(0xFFFCE4E4)
+val LightDangerText = Color(0xFFD32F2F)
+
+// ==========================================
+// 3. ОБЩИЕ ЦВЕТА БАННЕРА ВЫГОДЫ И ПОБЕДЫ
+// ==========================================
+val SharedWinBg = Color(0xFFB7EBC6)            // Насыщенный светло-зелёный
+val SharedWinBorder = Color(0xFF229A3E)
+val SharedWinText = Color(0xFF146C28)
+
+val SharedTieBg = Color(0xFFD6ECFC)
 val SharedTieBorder = Color(0xFF0288D1)
-val SharedTieText = Color(0xFF0277BD)
+val SharedTieText = Color(0xFF026AA7)

@@ -12,6 +12,8 @@ data class ComparisonResult(
     val card2Color: Color,
     val card1Border: Color,
     val card2Border: Color,
+    val isCard1DisplayGreen: Boolean = false,
+    val isCard2DisplayGreen: Boolean = false,
     val bannerText: String = "Или",
     val bannerColor: Color
 )
@@ -40,6 +42,8 @@ fun calculateComparison(
     var card2Bg = colors.cardBg
     var card1Bdr = colors.cardBorder
     var card2Bdr = colors.cardBorder
+    var display1Green = false
+    var display2Green = false
     var bannerText = "Или"
     var bannerColor = colors.secondaryText
 
@@ -48,24 +52,40 @@ fun calculateComparison(
         val cents2 = (unitPrice2 * 100.0).roundToInt()
 
         if (cents1 == cents2) {
-            card1Bg = colors.tieBg
-            card2Bg = colors.tieBg
-            card1Bdr = colors.tieBorder
-            card2Bdr = colors.tieBorder
-            bannerText = "Стоимость одинаковая"
-            bannerColor = colors.tieText
+            if (colors.isMonoPink) {
+                // В розовой теме карточки остаются розовыми, а оба дисплея становятся светло-зелёными
+                display1Green = true
+                display2Green = true
+                bannerText = "Стоимость одинаковая"
+                bannerColor = colors.bannerWinText
+            } else {
+                card1Bg = colors.tieBg
+                card2Bg = colors.tieBg
+                card1Bdr = colors.tieBorder
+                card2Bdr = colors.tieBorder
+                bannerText = "Стоимость одинаковая"
+                bannerColor = colors.tieText
+            }
         } else if (unitPrice1 < unitPrice2) {
-            card1Bg = colors.winBg
-            card1Bdr = colors.winBorder
+            if (colors.isMonoPink) {
+                display1Green = true
+            } else {
+                card1Bg = colors.winBg
+                card1Bdr = colors.winBorder
+            }
             val diff = ((unitPrice2 - unitPrice1) / unitPrice2 * 100).roundToInt()
             bannerText = if (diff > 0) "Выгода $diff%" else "Выгода <1%"
-            bannerColor = colors.winText
+            bannerColor = colors.bannerWinText
         } else {
-            card2Bg = colors.winBg
-            card2Bdr = colors.winBorder
+            if (colors.isMonoPink) {
+                display2Green = true
+            } else {
+                card2Bg = colors.winBg
+                card2Bdr = colors.winBorder
+            }
             val diff = ((unitPrice1 - unitPrice2) / unitPrice1 * 100).roundToInt()
             bannerText = if (diff > 0) "Выгода $diff%" else "Выгода <1%"
-            bannerColor = colors.winText
+            bannerColor = colors.bannerWinText
         }
     }
 
@@ -76,6 +96,8 @@ fun calculateComparison(
         card2Color = card2Bg,
         card1Border = card1Bdr,
         card2Border = card2Bdr,
+        isCard1DisplayGreen = display1Green,
+        isCard2DisplayGreen = display2Green,
         bannerText = bannerText,
         bannerColor = bannerColor
     )

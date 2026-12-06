@@ -141,6 +141,7 @@ fun PriceComparatorScreen(
                         price = price1,
                         isQtyActive = (activeField == 1),
                         isPriceActive = (activeField == 2),
+                        isWinningDisplay = result.isCard1DisplayGreen,
                         onQtyClick = { activeField = 1 },
                         onPriceClick = { activeField = 2 },
                         onClearCardClick = {
@@ -175,6 +176,7 @@ fun PriceComparatorScreen(
                         price = price2,
                         isQtyActive = (activeField == 3),
                         isPriceActive = (activeField == 4),
+                        isWinningDisplay = result.isCard2DisplayGreen,
                         onQtyClick = { activeField = 3 },
                         onPriceClick = { activeField = 4 },
                         onClearCardClick = {
@@ -227,7 +229,7 @@ fun PriceComparatorScreen(
                     Text(
                         text = "Сравнение цен",
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 19.sp),
-                        color = colors.primaryText,
+                        color = colors.headerText,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -246,6 +248,7 @@ fun PriceComparatorScreen(
                     price = price1,
                     isQtyActive = (activeField == 1),
                     isPriceActive = (activeField == 2),
+                    isWinningDisplay = result.isCard1DisplayGreen,
                     onQtyClick = { activeField = 1 },
                     onPriceClick = { activeField = 2 },
                     onClearCardClick = {
@@ -280,6 +283,7 @@ fun PriceComparatorScreen(
                     price = price2,
                     isQtyActive = (activeField == 3),
                     isPriceActive = (activeField == 4),
+                    isWinningDisplay = result.isCard2DisplayGreen,
                     onQtyClick = { activeField = 3 },
                     onPriceClick = { activeField = 4 },
                     onClearCardClick = {

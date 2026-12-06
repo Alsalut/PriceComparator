@@ -27,6 +27,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,15 +37,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pricecomparator.ui.theme.LocalAppColors
 
-/**
- * Аккуратная кнопка переключения темы для верхней панели экрана (TopBar)
- */
 @Composable
 fun ThemeToggleButton(
     isDarkTheme: Boolean,
@@ -64,14 +66,14 @@ fun ThemeToggleButton(
     ) {
         Icon(
             imageVector = if (isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-            contentDescription = if (isDarkTheme) "Светлая тема" else "Тёмная тема",
-            tint = colors.accent,
+            contentDescription = if (isDarkTheme) "Светлая тема" else "Розовая тема",
+            tint = if (colors.isMonoPink) Color.White else colors.accent,
             modifier = Modifier.size(18.dp)
         )
         Text(
-            text = if (isDarkTheme) "Светлая" else "Тёмная",
+            text = if (isDarkTheme) "Светлая" else "Розовая",
             style = MaterialTheme.typography.labelMedium,
-            color = colors.primaryText
+            color = colors.headerText
         )
     }
 }
@@ -86,6 +88,7 @@ fun ProductCard(
     price: String,
     isQtyActive: Boolean,
     isPriceActive: Boolean,
+    isWinningDisplay: Boolean = false,
     onQtyClick: () -> Unit,
     onPriceClick: () -> Unit,
     onClearCardClick: () -> Unit,
@@ -95,11 +98,14 @@ fun ProductCard(
     val animatedBg by animateColorAsState(targetValue = backgroundColor, label = "cardBg")
     val animatedBorder by animateColorAsState(targetValue = borderColor, label = "cardBorder")
 
-    // Подстраиваем цвет подписей внутри карточки при победе или равенстве цен
-    val cardTextColor = when (backgroundColor) {
-        colors.winBg -> colors.winText
-        colors.tieBg -> colors.tieText
-        else -> colors.secondaryText
+    val cardTextColor = if (!colors.isMonoPink) {
+        when (backgroundColor) {
+            colors.winBg -> colors.winText
+            colors.tieBg -> colors.tieText
+            else -> colors.secondaryText
+        }
+    } else {
+        colors.secondaryText
     }
 
     Column(
@@ -108,14 +114,14 @@ fun ProductCard(
             .clip(RoundedCornerShape(20.dp))
             .background(animatedBg)
             .border(1.5.dp, animatedBorder, RoundedCornerShape(20.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Верхняя строка: номер слева и кнопка очистки справа
+        // Верхняя строка: номер слева и корзина справа
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(26.dp),
+                .height(24.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -142,48 +148,55 @@ fun ProductCard(
             }
         }
 
-        // Основная область ввода
-        Row(
+        // Основная область ввода: компактная высота 48.dp (чуть выше цифр) для всех тем
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            contentAlignment = Alignment.Center
         ) {
-            LargeInputBox(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                value = quantity,
-                placeholder = "Вес / шт",
-                isActive = isQtyActive,
-                onClick = onQtyClick
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                LargeInputBox(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp),
+                    value = quantity,
+                    placeholder = "Вес / шт",
+                    isActive = isQtyActive,
+                    isWinning = isWinningDisplay,
+                    onClick = onQtyClick
+                )
 
-            Text(
-                text = "за",
-                style = MaterialTheme.typography.bodyLarge,
-                color = cardTextColor
-            )
+                Text(
+                    text = "за",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = cardTextColor
+                )
 
-            LargeInputBox(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                value = price,
-                placeholder = "Цена",
-                isActive = isPriceActive,
-                onClick = onPriceClick
-            )
+                LargeInputBox(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp),
+                    value = price,
+                    placeholder = "Цена",
+                    isActive = isPriceActive,
+                    isWinning = isWinningDisplay,
+                    onClick = onPriceClick
+                )
 
-            Text(
-                text = "₽",
-                style = MaterialTheme.typography.bodyLarge,
-                color = cardTextColor
-            )
+                Text(
+                    text = "₽",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = cardTextColor
+                )
+            }
         }
 
-        // Нижняя строка: "Х ₽ / за ед." по центру карточки
+        // Нижняя строка: "Х ₽ / за ед." по центру
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -208,27 +221,42 @@ fun LargeInputBox(
     value: String,
     placeholder: String = "",
     isActive: Boolean,
+    isWinning: Boolean = false,
     onClick: () -> Unit
 ) {
     val colors = LocalAppColors.current
-    val borderColor by animateColorAsState(
-        targetValue = if (isActive) colors.inputActiveBorder else colors.cardBorder,
-        label = "inputBorder"
-    )
-    val boxBackground by animateColorAsState(
-        targetValue = if (isActive) colors.inputActiveBg else colors.inputBg,
-        label = "inputBg"
-    )
+
+    // Если поле активно, оно темнее неактивного; если неактивно и карточка победила — зелёное
+    val targetBg = when {
+        isActive && isWinning -> colors.inputWinBg.copy(
+            red = colors.inputWinBg.red * 0.90f,
+            green = colors.inputWinBg.green * 0.90f,
+            blue = colors.inputWinBg.blue * 0.90f
+        )
+
+        isActive -> colors.inputActiveBg
+        isWinning -> colors.inputWinBg
+        else -> colors.inputBg
+    }
+
+    val targetBorder = when {
+        isActive -> colors.inputActiveBorder
+        colors.isMonoPink -> Color(0xFF962854)
+        else -> colors.cardBorder
+    }
+
+    val borderColor by animateColorAsState(targetValue = targetBorder, label = "inputBorder")
+    val boxBackground by animateColorAsState(targetValue = targetBg, label = "inputBg")
     val borderWidth = if (isActive) 2.dp else 1.dp
 
-    // Автоматически уменьшаем шрифт только если число перестаёт помещаться в строку
-    var fontSizeSp by remember(value) { mutableFloatStateOf(30f) }
+    // Изящно-тонкий стиль цифр (как на 2-м фото)
+    var fontSizeSp by remember(value) { mutableFloatStateOf(32f) }
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(11.dp))
             .background(boxBackground)
-            .border(borderWidth, borderColor, RoundedCornerShape(14.dp))
+            .border(borderWidth, borderColor, RoundedCornerShape(11.dp))
             .clickable { onClick() }
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.CenterEnd
@@ -236,8 +264,12 @@ fun LargeInputBox(
         if (value.isEmpty()) {
             Text(
                 text = placeholder,
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.secondaryText.copy(alpha = 0.5f),
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = FontWeight.Light
+                ),
+                color = if (colors.isMonoPink) Color(0xFF707874) else colors.secondaryText.copy(
+                    alpha = 0.55f
+                ),
                 maxLines = 1,
                 softWrap = false,
                 textAlign = TextAlign.End
@@ -247,7 +279,9 @@ fun LargeInputBox(
                 text = value,
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontSize = fontSizeSp.sp,
-                    lineHeight = (fontSizeSp + 4f).sp
+                    lineHeight = (fontSizeSp + 2f).sp,
+                    fontWeight = FontWeight.ExtraLight,
+                    letterSpacing = 0.6.sp
                 ),
                 color = colors.primaryText,
                 maxLines = 1,
@@ -275,104 +309,143 @@ fun CustomKeyboard(
         listOf("1", "2", "3", "→"),
         listOf("0", ".")
     )
-
-    // Удобная раскладка 4x4 с крупной кнопкой "Далее" (→) справа внизу
-    Column(
+// Визуально приподнятый, выпуклый цифровой блок (как панель кнопок на 1-м фото)
+    Surface(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        shape = RoundedCornerShape(22.dp),
+        color = colors.keypadBlockBg,
+        shadowElevation = if (colors.isMonoPink) 8.dp else 2.dp
     ) {
-        // Первые 2 ряда: 7 8 9 ⌫ и 4 5 6 C
-        for (rowIndex in 0..1) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                for (btnText in buttons[rowIndex]) {
-                    KeyboardKey(
-                        text = btnText,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        onClick = { onKeyClick(btnText) }
-                    )
-                }
-            }
-        }
-// Нижние 2 ряда: слева сетка (1 2 3 / 0 .), справа высокая кнопка "→"
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(2f),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                .background(
+                    brush = if (colors.isMonoPink) {
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                colors.keypadHighlight.copy(alpha = 0.32f),
+                                Color.Transparent,
+                                Color.Black.copy(alpha = 0.14f)
+                            )
+                        )
+                    } else {
+                        Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
+                    }
+                )
+                .border(
+                    width = 1.5.dp,
+                    brush = if (colors.isMonoPink) {
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                colors.keypadHighlight.copy(alpha = 0.85f),
+                                colors.cardBorder
+                            )
+                        )
+                    } else {
+                        Brush.verticalGradient(listOf(colors.cardBorder, colors.cardBorder))
+                    },
+                    shape = RoundedCornerShape(22.dp)
+                )
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(3f)
-                    .fillMaxHeight(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-// Ряд 1 2 3
+            for (rowIndex in 0..1) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf("1", "2", "3").forEach { digit ->
+                    for (btnText in buttons[rowIndex]) {
                         KeyboardKey(
-                            text = digit,
+                            text = btnText,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
-                            onClick = { onKeyClick(digit) }
+                            onClick = { onKeyClick(btnText) }
                         )
                     }
                 }
-// Ряд 0 (широкая) и .
-                Row(
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(2f),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .weight(3f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    KeyboardKey(
-                        text = "0",
+                    Row(
                         modifier = Modifier
-                            .weight(2f)
-                            .fillMaxHeight(),
-                        onClick = { onKeyClick("0") }
+                            .fillMaxWidth()
+                            .weight(1f),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf("1", "2", "3").forEach { digit ->
+                            KeyboardKey(
+                                text = digit,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight(),
+                                onClick = { onKeyClick(digit) }
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        KeyboardKey(
+                            text = "0",
+                            modifier = Modifier
+                                .weight(2f)
+                                .fillMaxHeight(),
+                            onClick = { onKeyClick("0") }
+                        )
+                        KeyboardKey(
+                            text = ".",
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
+                            onClick = { onKeyClick(".") }
+                        )
+                    }
+                }
+                val shape =
+                    if (colors.isMonoPink) RoundedCornerShape(15.dp) else RoundedCornerShape(14.dp)
+                Button(
+                    onClick = { onKeyClick("→") },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .border(
+                            width = if (colors.isMonoPink) 1.5.dp else 0.dp,
+                            color = if (colors.isMonoPink) Color(0xFF781E42) else Color.Transparent,
+                            shape = shape
+                        ),
+                    shape = shape,
+                    contentPadding = PaddingValues(0.dp),
+                    elevation = ButtonDefaults.buttonElevation(
+                        defaultElevation = if (colors.isMonoPink) 3.dp else 0.dp,
+                        pressedElevation = 0.dp
+                    ),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (colors.isMonoPink) colors.accent else colors.winBg,
+                        contentColor = if (colors.isMonoPink) colors.accentContent else colors.winText
                     )
-                    KeyboardKey(
-                        text = ".",
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        onClick = { onKeyClick(".") }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        contentDescription = "Далее",
+                        modifier = Modifier.size(28.dp)
                     )
                 }
-            }
-// Высокая кнопка перехода к следующему полю
-            val isDark = colors.background == Color(0xFF121212)
-            Button(
-                onClick = { onKeyClick("→") },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                shape = RoundedCornerShape(14.dp),
-                contentPadding = PaddingValues(0.dp),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isDark) colors.accent else colors.winBg,
-                    contentColor = if (isDark) colors.accentContent else colors.winText
-                )
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = "Далее",
-                    modifier = Modifier.size(30.dp)
-                )
             }
         }
     }
@@ -390,12 +463,33 @@ private fun KeyboardKey(
         "C" -> colors.clearKeyBg to colors.clearKeyText
         else -> colors.keyBg to colors.keyText
     }
+    val shape = if (colors.isMonoPink) RoundedCornerShape(15.dp) else RoundedCornerShape(14.dp)
     Button(
         onClick = onClick,
-        modifier = modifier.border(1.dp, colors.keyBorder, RoundedCornerShape(14.dp)),
-        shape = RoundedCornerShape(14.dp),
+        modifier = modifier
+            .border(
+                width = if (colors.isMonoPink) 1.5.dp else 1.dp,
+                color = colors.keyBorder,
+                shape = shape
+            )
+            .drawWithContent {
+                drawContent()
+                if (colors.isMonoPink) {
+// Лёгкий верхний блик на каждой клавише для рельефности
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.22f),
+                        start = Offset(16f, 2f),
+                        end = Offset(size.width - 16f, 2f),
+                        strokeWidth = 2f
+                    )
+                }
+            },
+        shape = shape,
         contentPadding = PaddingValues(0.dp),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = if (colors.isMonoPink) 3.dp else 0.dp,
+            pressedElevation = 0.dp
+        ),
         colors = ButtonDefaults.buttonColors(
             containerColor = bgColor,
             contentColor = txtColor
@@ -410,7 +504,10 @@ private fun KeyboardKey(
         } else {
             Text(
                 text = text,
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineSmall.copy(
+                    fontSize = 27.sp,
+                    fontWeight = FontWeight.ExtraLight
+                ),
                 maxLines = 1,
                 softWrap = false
             )

@@ -13,8 +13,8 @@ android {
         applicationId = "com.example.pricecomparator"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "4.5"
+        versionCode = 5
+        versionName = "5.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

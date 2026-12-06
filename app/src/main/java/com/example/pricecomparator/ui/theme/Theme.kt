@@ -11,18 +11,21 @@ import androidx.compose.ui.graphics.Color
 
 @Immutable
 data class AppColors(
+    val isMonoPink: Boolean,
     val background: Color,
     val cardBg: Color,
     val cardBorder: Color,
+    val keypadBlockBg: Color,
+    val keypadHighlight: Color,
     val inputBg: Color,
     val inputActiveBg: Color,
     val inputActiveBorder: Color,
+    val inputWinBg: Color,
     val primaryText: Color,
     val secondaryText: Color,
+    val headerText: Color,
     val accent: Color,
     val accentContent: Color,
-    val badgeBg: Color,
-    val badgeText: Color,
     val keyBg: Color,
     val keyBorder: Color,
     val keyText: Color,
@@ -34,53 +37,61 @@ data class AppColors(
     val winBg: Color,
     val winBorder: Color,
     val winText: Color,
+    val bannerWinText: Color,
     val tieBg: Color,
     val tieBorder: Color,
     val tieText: Color
 )
 
-val DarkAppColors = AppColors(
-    background = DarkBg,
-    cardBg = DarkCardBg,
-    cardBorder = DarkCardBorder,
-    inputBg = DarkInputBg,
-    inputActiveBg = DarkInputActiveBg,
-    inputActiveBorder = DarkAmberAccent,
-    primaryText = DarkTextPrimary,
-    secondaryText = DarkTextSecondary,
-    accent = DarkAmberAccent,
-    accentContent = Color(0xFF121212),
-    badgeBg = Color.Transparent,
-    badgeText = DarkTextSecondary,
-    keyBg = DarkKeyBg,
-    keyBorder = Color.Transparent,
-    keyText = DarkTextPrimary,
-    backspaceKeyBg = DarkKeyActionBg,
-    backspaceKeyText = DarkAmberAccent,
-    clearKeyBg = DarkDangerBg,
-    clearKeyText = DarkDangerText,
-    deleteIconTint = DarkDangerText,
-    winBg = SharedWinBg,
-    winBorder = SharedWinBorder,
-    winText = SharedWinText,
-    tieBg = SharedTieBg,
-    tieBorder = SharedTieBorder,
-    tieText = SharedTieText
+val MonoPinkAppColors = AppColors(
+    isMonoPink = true,
+    background = CasioPinkBg,
+    cardBg = CasioPinkCardBg,
+    cardBorder = CasioPinkCardBorder,
+    keypadBlockBg = CasioKeypadBlockBg,
+    keypadHighlight = CasioKeypadHighlight,
+    inputBg = CasioLcdBg,
+    inputActiveBg = CasioLcdActiveBg,
+    inputActiveBorder = CasioLcdActiveBorder,
+    inputWinBg = CasioLcdWinBg,
+    primaryText = CasioTextOnLcd,
+    secondaryText = CasioTextSecondary,
+    headerText = CasioTextOnBody,
+    accent = CasioKeyNextBg,
+    accentContent = Color.White,
+    keyBg = CasioKeyDigitBg,
+    keyBorder = CasioKeyDigitBorder,
+    keyText = Color.White,
+    backspaceKeyBg = CasioKeyBackspaceBg,
+    backspaceKeyText = Color.White,
+    clearKeyBg = CasioKeyClearBg,
+    clearKeyText = Color.White,
+    deleteIconTint = Color.White,
+    winBg = CasioPinkCardBg,
+    winBorder = CasioPinkCardBorder,
+    winText = Color.White,
+    bannerWinText = CasioBannerWinText,
+    tieBg = CasioPinkCardBg,
+    tieBorder = CasioPinkCardBorder,
+    tieText = CasioBannerWinText
 )
 
 val LightAppColors = AppColors(
+    isMonoPink = false,
     background = LightBg,
     cardBg = LightCardBg,
     cardBorder = LightCardBorder,
+    keypadBlockBg = Color(0xFFEBEEF2),
+    keypadHighlight = Color.White,
     inputBg = LightInputBg,
     inputActiveBg = LightInputActiveBg,
     inputActiveBorder = LightInputActiveBorder,
+    inputWinBg = SharedWinBg,
     primaryText = LightTextPrimary,
     secondaryText = LightTextSecondary,
+    headerText = LightTextPrimary,
     accent = LightMintAccent,
     accentContent = Color.White,
-    badgeBg = Color.Transparent,
-    badgeText = LightTextSecondary,
     keyBg = LightKeyBg,
     keyBorder = Color(0xFFD0E6F7),
     keyText = LightMintAccent,
@@ -92,24 +103,25 @@ val LightAppColors = AppColors(
     winBg = SharedWinBg,
     winBorder = SharedWinBorder,
     winText = SharedWinText,
+    bannerWinText = SharedWinText,
     tieBg = SharedTieBg,
     tieBorder = SharedTieBorder,
     tieText = SharedTieText
 )
 
-val LocalAppColors = staticCompositionLocalOf { DarkAppColors }
+val LocalAppColors = staticCompositionLocalOf { MonoPinkAppColors }
 
 @Composable
 fun PriceComparatorTheme(
     darkTheme: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val appColors = if (darkTheme) DarkAppColors else LightAppColors
+    val appColors = if (darkTheme) MonoPinkAppColors else LightAppColors
     val materialScheme = if (darkTheme) {
         darkColorScheme(
-            background = DarkBg,
-            surface = DarkCardBg,
-            primary = DarkAmberAccent
+            background = CasioPinkBg,
+            surface = CasioPinkCardBg,
+            primary = Color.White
         )
     } else {
         lightColorScheme(
