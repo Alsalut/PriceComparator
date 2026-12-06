@@ -5,54 +5,49 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Знак доллара ($) — центральная опора и главный символ -->
+    <!-- Центральная стойка весов -->
     <path
-        android:fillColor="#FFA726"
-        android:pathData="M54,27 a2,2 0 0 1 2,2 v43 h-4 V29 a2,2 0 0 1 2,-2 z" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M62,40.5 c0,-4.5 -3.4,-7 -8,-7 c-4.8,0 -8,2.8 -8,6.8 c0,4.2 3.5,5.8 8,7 c4.6,1.2 8.2,3 8.2,7.4 c0,4.5 -3.6,7.3 -8.4,7.3 c-4.7,0 -8.2,-2.6 -8.6,-7"
-        android:strokeWidth="5.2"
-        android:strokeColor="#FFA726"
-        android:strokeLineCap="round" />
+        android:fillColor="#FBBF24"
+        android:pathData="M54,33 a2.2,2.2 0 0 1 2.2,2.2 v37.8 h-4.4 V35.2 a2.2,2.2 0 0 1 2.2,-2.2 z" />
 
-    <!-- Короткая толстая подставка внизу -->
+    <!-- Устойчивое основание (подставка) -->
     <path
-        android:fillColor="#FFA726"
-        android:pathData="M42,72 h24 a2.2,2.2 0 0 1 2.2,2.2 v0.1 a2.2,2.2 0 0 1 -2.2,2.2 H42 a2.2,2.2 0 0 1 -2.2,-2.2 v-0.1 a2.2,2.2 0 0 1 2.2,-2.2 z" />
+        android:fillColor="#FBBF24"
+        android:pathData="M42,71.5 h24 a2.5,2.5 0 0 1 2.5,2.5 v0 a2.5,2.5 0 0 1 -2.5,2.5 H42 a2.5,2.5 0 0 1 -2.5,-2.5 v0 a2.5,2.5 0 0 1 2.5,-2.5 z" />
 
-    <!-- Толстое наклонённое коромысло -->
+    <!-- Наклонённое коромысло (строго в safe-zone) -->
     <group
         android:pivotX="54"
-        android:pivotY="35"
-        android:rotation="13">
+        android:pivotY="36"
+        android:rotation="12">
         <path
-            android:fillColor="#FFA726"
-            android:pathData="M27,32.5 h54 a2.5,2.5 0 0 1 2.5,2.5 v0 a2.5,2.5 0 0 1 -2.5,2.5 H27 a2.5,2.5 0 0 1 -2.5,-2.5 v0 a2.5,2.5 0 0 1 2.5,-2.5 z" />
+            android:fillColor="#FBBF24"
+            android:pathData="M31,34 h46 a2,2 0 0 1 2,2 v0 a2,2 0 0 1 -2,2 H31 a2,2 0 0 1 -2,-2 v0 a2,2 0 0 1 2,-2 z" />
     </group>
 
     <!-- Шарнир-ось в центре коромысла -->
     <path
-        android:fillColor="#FFE0B2"
-        android:pathData="M54,35 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+        android:fillColor="#FEF3C7"
+        android:pathData="M54,36 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
 
-    <!-- Левая чаша (выше, толстые подвесы) -->
+    <!-- Левая чаша (выше — дороже) -->
     <path
-        android:pathData="M29.5,31 L21,49 M29.5,31 L38,49"
-        android:strokeWidth="3.6"
-        android:strokeColor="#FFA726"
+        android:pathData="M33,32 L26,47 M33,32 L40,47"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FBBF24"
         android:strokeLineCap="round" />
     <path
-        android:fillColor="#FFA726"
-        android:pathData="M18.5,49 h22 a11,11 0 0 1 -22,0 z" />
+        android:fillColor="#FBBF24"
+        android:pathData="M23.5,47 h19 a9.5,9.5 0 0 1 -19,0 z" />
 
-    <!-- Правая чаша (ниже, крупные формы) -->
+    <!-- Правая чаша (ниже — выгоднее, с акцентом) -->
     <path
-        android:pathData="M78.5,42 L69.5,60 M78.5,42 L87.5,60"
-        android:strokeWidth="3.8"
-        android:strokeColor="#FFA726"
+        android:pathData="M75,41 L68,56 M75,41 L82,56"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FBBF24"
         android:strokeLineCap="round" />
     <path
-        android:fillColor="#FFA726"
-        android:pathData="M67,60 h23 a11.5,11.5 0 0 1 -23,0 z" />
+        android:fillColor="#34D399"
+        android:pathData="M65.5,56 h19 a9.5,9.5 0 0 1 -19,0 z" />
+
 </vector>
